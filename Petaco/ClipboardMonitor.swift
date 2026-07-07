@@ -31,6 +31,7 @@ final class ClipboardMonitor {
 
     private func showCopyNotification(text: String) {
         guard text != lastNotifiedText else { return }
+        guard UserDefaults.standard.object(forKey: "notificationsEnabled") as? Bool ?? true else { return }
         lastNotifiedText = text
 
         let center = UNUserNotificationCenter.current()

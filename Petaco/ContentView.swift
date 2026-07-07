@@ -5,6 +5,7 @@ struct ContentView: View {
     @ObservedObject var historyStore: PasteHistoryStore
     @ObservedObject var quickPickShortcutStore: QuickPickShortcutStore
     @StateObject private var launchAtLogin = LaunchAtLoginManager()
+    @AppStorage("notificationsEnabled") private var notificationsEnabled = true
     let hotkeyManager: HotkeyManager
 
     @State private var editingSnippet: Snippet?
@@ -65,6 +66,9 @@ struct ContentView: View {
                     .font(.title2)
                     .bold()
                 Spacer()
+                Toggle("コピー通知", isOn: $notificationsEnabled)
+                    .toggleStyle(.checkbox)
+                    .font(.caption)
                 Toggle("自動的に立ち上げる", isOn: $launchAtLogin.isEnabled)
                     .toggleStyle(.checkbox)
                     .font(.caption)

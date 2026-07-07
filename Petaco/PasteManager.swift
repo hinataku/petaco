@@ -63,7 +63,6 @@ enum PasteManager {
             return
         }
         let pasteboard = NSPasteboard.general
-        let previousContents = pasteboard.string(forType: .string)
         pasteboard.clearContents()
         pasteboard.setString(text, forType: .string)
         ClipboardMonitor.ignore(changeCount: pasteboard.changeCount)
@@ -126,14 +125,6 @@ enum PasteManager {
             onSuccess?(text)
         }
 
-        // 既存のクリップボード内容はペースト後に復元する。
-        if let previousContents {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                pasteboard.clearContents()
-                pasteboard.setString(previousContents, forType: .string)
-                ClipboardMonitor.ignore(changeCount: pasteboard.changeCount)
-            }
-        }
     }
 
 

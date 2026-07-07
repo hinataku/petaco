@@ -9,9 +9,32 @@ final class HotkeyManager {
     private var runLoopSource: CFRunLoopSource?
     private let store: SnippetStore
     private var isSuspended = false
+    // CGEventTap コールバック内で NSWorkspace を呼ぶと Windows App 等で誤検出するため、
+    // 通知でキャッシュしておく。
+    private var cachedFrontmostApp: NSRunningApplication?
+    private var appObserver: NSObjectProtocol?
+
+    // RDP/VM 系アプリ: Cmd+V キー合成が効かないのでクリップボードに置くだけ
+    private static let remoteDesktopBundleIDs: Set<String> = [
+        "com.microsoft.rdc.macos",
+        "com.parallels.desktop",
+        "com.vmware.fusion",
+        "com.utmapp.UTM",
+    ]
 
     init(store: SnippetStore, historyStore: PasteHistoryStore) {
         self.store = store
+        cachedFrontmostApp = NSWorkspace.shared.frontmostApplication
+        appObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didActivateApplicationNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            if let app, app.processIdentifier != ProcessInfo.processInfo.processIdentifier {
+                self?.cachedFrontmostApp = app
+            }
+        }
         installEventTap()
     }
 
@@ -53,7 +76,15 @@ final class HotkeyManager {
                   Modifiers(rawValue: snippet.modifiers).matches(flags) else { continue }
 
             PetacoLog.hotkey.notice("ホットキー一致 keyCode=\(keyCode, privacy: .public)")
-            DispatchQueue.main.async {
+
+            let bundleID = cachedFrontmostApp?.bundleIdentifier ?? ""
+            if Self.remoteDesktopBundleIDs.contains(bundleID) {
+                // RDP/VM: Cmd+V を送らずクリップボードにだけ置く
+                let pasteboard = NSPasteboard.general
+                pasteboard.clearContents()
+                pasteboard.setString(snippet.content, forType: .string)
+                ClipboardMonitor.ignore(changeCount: pasteboard.changeCount)
+            } else {
                 PasteManager.paste(text: snippet.content, restorePreviousApplication: false)
             }
             return nil // イベントを消費して背後のアプリへ渡さない

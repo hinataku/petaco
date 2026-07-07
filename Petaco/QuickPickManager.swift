@@ -149,7 +149,6 @@ final class QuickPickManager: ObservableObject {
         }
     }
 
-    // SwiftUIのオーバーレイをホストする、フォーカスを奪わない小さなパネルウィンドウを表示する
     private func presentPanel() {
         if overlayPanel == nil {
             let panel = NSPanel(
@@ -179,8 +178,6 @@ final class QuickPickManager: ObservableObject {
         overlayPanel?.orderFrontRegardless()
     }
 
-    // オーバーレイ表示中だけ有効なCarbonホットキー。イベントタップを使わず、
-    // 矢印キーなどを背後のアプリへ渡さずに消費できる。
     private enum SessionHotKeyID: UInt32 {
         case up = 1, down, confirm, cancel
     }
