@@ -157,6 +157,14 @@ struct ContentView: View {
                         .buttonStyle(.borderless)
 
                         Button {
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(snippet.content, forType: .string)
+                        } label: {
+                            Image(systemName: "doc.on.doc")
+                        }
+                        .buttonStyle(.borderless)
+
+                        Button {
                             store.delete(snippet)
                             hotkeyManager.reloadAllHotkeys()
                         } label: {
