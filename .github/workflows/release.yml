@@ -1,0 +1,46 @@
+name: Release
+
+# PR ではビルド確認のみ。GitHub で Release を公開すると、macOS でアプリをビルドして zip を添付する。
+# アプリ内のアップデート確認は、この Release の tag（例: v1.1.0）を最新版として扱う。
+on:
+  release:
+    types: [published]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "zip を添付する Release の tag（例: v1.1.0）"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG || github.sha }}
+
+      - name: Build
+        run: |
+          xcodebuild -project Petaco.xcodeproj -target Petaco -configuration Release \
+            SYMROOT="$PWD/build" \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            build
+
+      - name: Zip
+        run: |
+          VERSION="${TAG#v}"
+          VERSION="${VERSION:-pr}"
+          ditto -c -k --sequesterRsrc --keepParent build/Release/Petaco.app "Petaco-${VERSION}.zip"
+          echo "ZIP=Petaco-${VERSION}.zip" >> "$GITHUB_ENV"
+
+      - name: Upload to release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$ZIP" --clobber --repo "$GITHUB_REPOSITORY"

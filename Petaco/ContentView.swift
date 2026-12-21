@@ -6,6 +6,7 @@ struct ContentView: View {
     @ObservedObject var quickPickShortcutStore: QuickPickShortcutStore
     @StateObject private var launchAtLogin = LaunchAtLoginManager()
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
+    @ObservedObject private var updateChecker = UpdateChecker.shared
     let hotkeyManager: HotkeyManager
 
     @State private var editingSnippet: Snippet?
@@ -77,6 +78,22 @@ struct ContentView: View {
                     }
             }
             .padding()
+
+            if let version = updateChecker.availableVersion {
+                Button {
+                    updateChecker.openReleasePage()
+                } label: {
+                    Label("新しいバージョン \(version) があります。クリックしてダウンロード", systemImage: "arrow.down.circle.fill")
+                        .font(.caption)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(8)
+                        .background(Color.accentColor.opacity(0.15))
+                        .cornerRadius(6)
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal)
+                .padding(.bottom, 8)
+            }
 
             HStack {
                 Text("定型文貼り付け")
