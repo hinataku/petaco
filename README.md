@@ -8,7 +8,7 @@
 
 ## インストール
 
-1. [Petaco-1.0.0.zip](https://github.com/hinataku/petaco/blob/master/Petaco-1.0.0.zip) をダウンロード
+1. [最新リリース](https://github.com/hinataku/petaco/releases/latest) から `Petaco-x.y.z.zip` をダウンロード
 2. zip を展開して `Petaco.app` を `/Applications` へ移動
 3. 初回起動時に「開発元を確認できません」と表示される場合は、**システム設定 > プライバシーとセキュリティ** を開き「このまま開く」をクリック
 
@@ -51,6 +51,12 @@
 - 左クリック → ウィンドウを前面に表示
 - 右クリック → 「ペタコを開く」「終了」メニュー
 
+### アップデート通知
+
+- 起動時と 6 時間ごとに GitHub の最新リリースを確認し、新しいバージョンがあれば通知とウィンドウ上部のバナーで知らせる
+- メニューバーアイコンの右クリックメニューから「アップデートを確認…」で手動確認、現在のバージョンも表示
+- 更新はダウンロードページから新しい zip を取得して `/Applications` の `Petaco.app` を置き換える（置き換え後はアクセシビリティ権限の再設定が必要な場合あり）
+
 ### ログイン時自動起動
 
 - ウィンドウ上部の「PC 起動時に自動的に立ち上げる」で設定（macOS 13 以降の SMAppService を使用）
@@ -92,6 +98,12 @@
 | 複数ショートカット | `QuickPickShortcutStore` が `[QuickPickShortcut]` を管理し、`QuickPickManager` が全ショートカット分のホットキーを並列登録 |
 | 永続化 | 定型文・履歴は `~/Library/Application Support/Petaco/` に JSON で保存。クイック選択ショートカットは `UserDefaults` に JSON で保存 |
 
+## リリース方法
+
+1. `MARKETING_VERSION` を上げて master にマージ
+2. GitHub で `v1.2.0` のような tag の Release を公開する
+3. `.github/workflows/release.yml` が macOS でビルドし、`Petaco-1.2.0.zip` を Release に添付する
+
 ## ファイル構成
 
 | ファイル | 役割 |
@@ -114,6 +126,7 @@
 | `PasteHistoryStore.swift` | コピー履歴の保存・読み込み（JSON） |
 | `PasteHistoryItem.swift` | 履歴 1 件のデータモデル |
 | `ClipboardMonitor.swift` | クリップボード変更の監視・コピー通知の送信 |
+| `UpdateChecker.swift` | GitHub Releases を確認してアップデートを通知 |
 | `LaunchAtLoginManager.swift` | ログイン時自動起動の管理（SMAppService） |
 
 ---

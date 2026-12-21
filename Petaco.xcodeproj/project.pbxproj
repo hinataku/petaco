@@ -18,6 +18,7 @@
 		9534219C06D147748CEFCFA5 /* PasteHistoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CAA6FE4A366422BB49CF183 /* PasteHistoryItem.swift */; };
 		A811E099E48741E6965F22D7 /* PasteHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125CFD2BC36C4D81AEE15B19 /* PasteHistoryStore.swift */; };
 		1D17F90B7D924C1894B0F5A5 /* PasteManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B812ED0725F54C28A808DDC9 /* PasteManager.swift */; };
+		DE80DFEF3845EDDE465CF16D /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4EAFC3FB829D0F48DE2E4A /* UpdateChecker.swift */; };
 		7A14C7BCC1364362BB4F2FD1 /* PetacoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B346699B9441D1A02892F3 /* PetacoApp.swift */; };
 		495C14A8B46A40639B63814D /* QuickPickManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 891745C2101548BD8E62899B /* QuickPickManager.swift */; };
 		A1B2C3D4E5F60718293A4B5C /* QuickPickShortcutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* QuickPickShortcutStore.swift */; };
@@ -41,6 +42,7 @@
 		6CAA6FE4A366422BB49CF183 /* PasteHistoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteHistoryItem.swift; sourceTree = "<group>"; };
 		125CFD2BC36C4D81AEE15B19 /* PasteHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteHistoryStore.swift; sourceTree = "<group>"; };
 		B812ED0725F54C28A808DDC9 /* PasteManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteManager.swift; sourceTree = "<group>"; };
+		9B4EAFC3FB829D0F48DE2E4A /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		23B346699B9441D1A02892F3 /* PetacoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetacoApp.swift; sourceTree = "<group>"; };
 		891745C2101548BD8E62899B /* QuickPickManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickPickManager.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B5D /* QuickPickShortcutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickPickShortcutStore.swift; sourceTree = "<group>"; };
@@ -89,6 +91,7 @@
 				6CAA6FE4A366422BB49CF183 /* PasteHistoryItem.swift */,
 				125CFD2BC36C4D81AEE15B19 /* PasteHistoryStore.swift */,
 				B812ED0725F54C28A808DDC9 /* PasteManager.swift */,
+				9B4EAFC3FB829D0F48DE2E4A /* UpdateChecker.swift */,
 				23B346699B9441D1A02892F3 /* PetacoApp.swift */,
 				891745C2101548BD8E62899B /* QuickPickManager.swift */,
 				A1B2C3D4E5F60718293A4B5D /* QuickPickShortcutStore.swift */,
@@ -191,6 +194,7 @@
 				9534219C06D147748CEFCFA5 /* PasteHistoryItem.swift in Sources */,
 				A811E099E48741E6965F22D7 /* PasteHistoryStore.swift in Sources */,
 				1D17F90B7D924C1894B0F5A5 /* PasteManager.swift in Sources */,
+				DE80DFEF3845EDDE465CF16D /* UpdateChecker.swift in Sources */,
 				7A14C7BCC1364362BB4F2FD1 /* PetacoApp.swift in Sources */,
 				495C14A8B46A40639B63814D /* QuickPickManager.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5C /* QuickPickShortcutStore.swift in Sources */,
@@ -251,7 +255,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development: taku asahina (8653HAB76M)";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -259,7 +263,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.petaco;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -275,7 +279,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development: taku asahina (8653HAB76M)";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -283,7 +287,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.petaco;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
